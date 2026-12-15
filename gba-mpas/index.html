@@ -38,13 +38,13 @@
         <script src="js/labels.js"></script>
         <script src="js/leaflet.photon.js"></script>
         <script src="js/leaflet-measure.js"></script>
-        <script src="data/Provincial_MPAs_2.js"></script>
-        <script src="data/National_MPAs_3.js"></script>
-        <script src="data/Municipal_MPAs_4.js"></script>
-        <script src="data/HK_MPAs_5.js"></script>
-        <script src="data/County_MPAs_6.js"></script>
-        <script src="data/HKMPAscate_7.js"></script>
-        <script src="data/HongKongCartographicbasemediumpolygons_8.js"></script>
+        <script src="data/GBA_ocean_cover_finaldifference_2.js"></script>
+        <script src="data/Provincial_MPAs_3.js"></script>
+        <script src="data/National_MPAs_4.js"></script>
+        <script src="data/Municipal_MPAs_5.js"></script>
+        <script src="data/HK_MPAs_6.js"></script>
+        <script src="data/County_MPAs_7.js"></script>
+        <script src="data/HKMPAscate_8.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:18, minZoom:3
@@ -169,460 +169,67 @@
         });
         layer_EsriLightGrayBase_1;
         map.addLayer(layer_EsriLightGrayBase_1);
-        function pop_Provincial_MPAs_2(feature, layer) {
+        function pop_GBA_ocean_cover_finaldifference_2(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['MPA_ID'] !== null ? autolinker.link(String(feature.properties['MPA_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['adm2_id'] !== null ? autolinker.link(String(feature.properties['adm2_id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">Name</th>\
-                        <td>' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['adm1_id'] !== null ? autolinker.link(String(feature.properties['adm1_id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">Level</th>\
-                        <td class="visible-with-data" id="Level">' + (feature.properties['Level'] !== null ? autolinker.link(String(feature.properties['Level']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Area=Km2</th>\
-                        <td class="visible-with-data" id="Area=Km2">' + (feature.properties['Area=Km2'] !== null ? autolinker.link(String(feature.properties['Area=Km2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['path'] !== null ? autolinker.link(String(feature.properties['path']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Conservation objectives (aquatic only)</th>\
-                        <td class="visible-with-data" id="Conservation objectives (aquatic only)">' + (feature.properties['Conservation objectives (aquatic only)'] !== null ? autolinker.link(String(feature.properties['Conservation objectives (aquatic only)']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_Provincial_MPAs_2_0() {
-            return {
-                pane: 'pane_Provincial_MPAs_2',
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(230,197,225,1.0)',
-                interactive: true,
-            }
-        }
-        map.createPane('pane_Provincial_MPAs_2');
-        map.getPane('pane_Provincial_MPAs_2').style.zIndex = 402;
-        map.getPane('pane_Provincial_MPAs_2').style['mix-blend-mode'] = 'normal';
-        var layer_Provincial_MPAs_2 = new L.geoJson(json_Provincial_MPAs_2, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_Provincial_MPAs_2',
-            layerName: 'layer_Provincial_MPAs_2',
-            pane: 'pane_Provincial_MPAs_2',
-            onEachFeature: pop_Provincial_MPAs_2,
-            style: style_Provincial_MPAs_2_0,
-        });
-        bounds_group.addLayer(layer_Provincial_MPAs_2);
-        map.addLayer(layer_Provincial_MPAs_2);
-        function pop_National_MPAs_3(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['MPA_ID'] !== null ? autolinker.link(String(feature.properties['MPA_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Name</th>\
-                        <td>' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Level</th>\
-                        <td class="visible-with-data" id="Level">' + (feature.properties['Level'] !== null ? autolinker.link(String(feature.properties['Level']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Area=Km2</th>\
-                        <td class="visible-with-data" id="Area=Km2">' + (feature.properties['Area=Km2'] !== null ? autolinker.link(String(feature.properties['Area=Km2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['path'] !== null ? autolinker.link(String(feature.properties['path']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Conservation objectives (aquatic only)</th>\
-                        <td class="visible-with-data" id="Conservation objectives (aquatic only)">' + (feature.properties['Conservation objectives (aquatic only)'] !== null ? autolinker.link(String(feature.properties['Conservation objectives (aquatic only)']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_National_MPAs_3_0() {
-            return {
-                pane: 'pane_National_MPAs_3',
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(235,155,17,1.0)',
-                interactive: true,
-            }
-        }
-        map.createPane('pane_National_MPAs_3');
-        map.getPane('pane_National_MPAs_3').style.zIndex = 403;
-        map.getPane('pane_National_MPAs_3').style['mix-blend-mode'] = 'normal';
-        var layer_National_MPAs_3 = new L.geoJson(json_National_MPAs_3, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_National_MPAs_3',
-            layerName: 'layer_National_MPAs_3',
-            pane: 'pane_National_MPAs_3',
-            onEachFeature: pop_National_MPAs_3,
-            style: style_National_MPAs_3_0,
-        });
-        bounds_group.addLayer(layer_National_MPAs_3);
-        map.addLayer(layer_National_MPAs_3);
-        function pop_Municipal_MPAs_4(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['MPA_ID'] !== null ? autolinker.link(String(feature.properties['MPA_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Name</th>\
-                        <td>' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Level</th>\
-                        <td>' + (feature.properties['Level'] !== null ? autolinker.link(String(feature.properties['Level']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Area=Km2</th>\
-                        <td class="visible-with-data" id="Area=Km2">' + (feature.properties['Area=Km2'] !== null ? autolinker.link(String(feature.properties['Area=Km2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['path'] !== null ? autolinker.link(String(feature.properties['path']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Conservation objectives (aquatic only)</th>\
-                        <td class="visible-with-data" id="Conservation objectives (aquatic only)">' + (feature.properties['Conservation objectives (aquatic only)'] !== null ? autolinker.link(String(feature.properties['Conservation objectives (aquatic only)']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_Municipal_MPAs_4_0() {
-            return {
-                pane: 'pane_Municipal_MPAs_4',
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(89,172,28,1.0)',
-                interactive: true,
-            }
-        }
-        map.createPane('pane_Municipal_MPAs_4');
-        map.getPane('pane_Municipal_MPAs_4').style.zIndex = 404;
-        map.getPane('pane_Municipal_MPAs_4').style['mix-blend-mode'] = 'normal';
-        var layer_Municipal_MPAs_4 = new L.geoJson(json_Municipal_MPAs_4, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_Municipal_MPAs_4',
-            layerName: 'layer_Municipal_MPAs_4',
-            pane: 'pane_Municipal_MPAs_4',
-            onEachFeature: pop_Municipal_MPAs_4,
-            style: style_Municipal_MPAs_4_0,
-        });
-        bounds_group.addLayer(layer_Municipal_MPAs_4);
-        map.addLayer(layer_Municipal_MPAs_4);
-        function pop_HK_MPAs_5(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['MPA_ID'] !== null ? autolinker.link(String(feature.properties['MPA_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Name</th>\
-                        <td>' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Level</th>\
-                        <td class="visible-with-data" id="Level">' + (feature.properties['Level'] !== null ? autolinker.link(String(feature.properties['Level']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Area=Km2</th>\
-                        <td class="visible-with-data" id="Area=Km2">' + (feature.properties['Area=Km2'] !== null ? autolinker.link(String(feature.properties['Area=Km2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['path'] !== null ? autolinker.link(String(feature.properties['path']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Conservation objectives (aquatic only)</th>\
-                        <td class="visible-with-data" id="Conservation objectives (aquatic only)">' + (feature.properties['Conservation objectives (aquatic only)'] !== null ? autolinker.link(String(feature.properties['Conservation objectives (aquatic only)']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_HK_MPAs_5_0() {
-            return {
-                pane: 'pane_HK_MPAs_5',
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(31,120,180,1.0)',
-                interactive: true,
-            }
-        }
-        map.createPane('pane_HK_MPAs_5');
-        map.getPane('pane_HK_MPAs_5').style.zIndex = 405;
-        map.getPane('pane_HK_MPAs_5').style['mix-blend-mode'] = 'normal';
-        var layer_HK_MPAs_5 = new L.geoJson(json_HK_MPAs_5, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_HK_MPAs_5',
-            layerName: 'layer_HK_MPAs_5',
-            pane: 'pane_HK_MPAs_5',
-            onEachFeature: pop_HK_MPAs_5,
-            style: style_HK_MPAs_5_0,
-        });
-        bounds_group.addLayer(layer_HK_MPAs_5);
-        map.addLayer(layer_HK_MPAs_5);
-        function pop_County_MPAs_6(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['MPA_ID'] !== null ? autolinker.link(String(feature.properties['MPA_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Name</th>\
-                        <td>' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Level</th>\
-                        <td class="visible-with-data" id="Level">' + (feature.properties['Level'] !== null ? autolinker.link(String(feature.properties['Level']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Area=Km2</th>\
-                        <td class="visible-with-data" id="Area=Km2">' + (feature.properties['Area=Km2'] !== null ? autolinker.link(String(feature.properties['Area=Km2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['path'] !== null ? autolinker.link(String(feature.properties['path']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Conservation objectives (aquatic only)</th>\
-                        <td class="visible-with-data" id="Conservation objectives (aquatic only)">' + (feature.properties['Conservation objectives (aquatic only)'] !== null ? autolinker.link(String(feature.properties['Conservation objectives (aquatic only)']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_County_MPAs_6_0() {
-            return {
-                pane: 'pane_County_MPAs_6',
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(215,25,28,1.0)',
-                interactive: true,
-            }
-        }
-        map.createPane('pane_County_MPAs_6');
-        map.getPane('pane_County_MPAs_6').style.zIndex = 406;
-        map.getPane('pane_County_MPAs_6').style['mix-blend-mode'] = 'normal';
-        var layer_County_MPAs_6 = new L.geoJson(json_County_MPAs_6, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_County_MPAs_6',
-            layerName: 'layer_County_MPAs_6',
-            pane: 'pane_County_MPAs_6',
-            onEachFeature: pop_County_MPAs_6,
-            style: style_County_MPAs_6_0,
-        });
-        bounds_group.addLayer(layer_County_MPAs_6);
-        map.addLayer(layer_County_MPAs_6);
-        function pop_HKMPAscate_7(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['MPA_ID'] !== null ? autolinker.link(String(feature.properties['MPA_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td class="visible-with-data" id="Name" colspan="2"><strong>Name</strong><br />' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td class="visible-with-data" id="Level" colspan="2"><strong>Level</strong><br />' + (feature.properties['Level'] !== null ? autolinker.link(String(feature.properties['Level']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['Area=Km2'] !== null ? autolinker.link(String(feature.properties['Area=Km2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['path'] !== null ? autolinker.link(String(feature.properties['path']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_HKMPAscate_7_0(feature) {
-            switch(String(feature.properties['Level'])) {
-                case 'expecting':
-                    return {
-                pane: 'pane_HKMPAscate_7',
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(215,25,28,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Marine park':
-                    return {
-                pane: 'pane_HKMPAscate_7',
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(190,207,80,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Marine reserve':
-                    return {
-                pane: 'pane_HKMPAscate_7',
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(141,90,153,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Nature reserve':
-                    return {
-                pane: 'pane_HKMPAscate_7',
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(31,120,180,1.0)',
-                interactive: true,
-            }
-                    break;
-            }
-        }
-        map.createPane('pane_HKMPAscate_7');
-        map.getPane('pane_HKMPAscate_7').style.zIndex = 407;
-        map.getPane('pane_HKMPAscate_7').style['mix-blend-mode'] = 'normal';
-        var layer_HKMPAscate_7 = new L.geoJson(json_HKMPAscate_7, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_HKMPAscate_7',
-            layerName: 'layer_HKMPAscate_7',
-            pane: 'pane_HKMPAscate_7',
-            onEachFeature: pop_HKMPAscate_7,
-            style: style_HKMPAscate_7_0,
-        });
-        bounds_group.addLayer(layer_HKMPAscate_7);
-        map.addLayer(layer_HKMPAscate_7);
-        function pop_HongKongCartographicbasemediumpolygons_8(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['adm1_name'] !== null ? autolinker.link(String(feature.properties['adm1_name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['unit_key'] !== null ? autolinker.link(String(feature.properties['unit_key']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
+                        <td colspan="2">' + (feature.properties['unit_name'] !== null ? autolinker.link(String(feature.properties['unit_name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['name'] !== null ? autolinker.link(String(feature.properties['name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
                         <td colspan="2">' + (feature.properties['name_en'] !== null ? autolinker.link(String(feature.properties['name_en']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['name_en_source'] !== null ? autolinker.link(String(feature.properties['name_en_source']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['kind'] !== null ? autolinker.link(String(feature.properties['kind']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['undivided_kind'] !== null ? autolinker.link(String(feature.properties['undivided_kind']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['iso_3166_2'] !== null ? autolinker.link(String(feature.properties['iso_3166_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['iso_3166_2_status'] !== null ? autolinker.link(String(feature.properties['iso_3166_2_status']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['osm_relation'] !== null ? autolinker.link(String(feature.properties['osm_relation']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['osm_admin_level'] !== null ? autolinker.link(String(feature.properties['osm_admin_level']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['wikidata'] !== null ? autolinker.link(String(feature.properties['wikidata']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['selection'] !== null ? autolinker.link(String(feature.properties['selection']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['basis'] !== null ? autolinker.link(String(feature.properties['basis']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['area_km2'] !== null ? autolinker.link(String(feature.properties['area_km2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['vertices'] !== null ? autolinker.link(String(feature.properties['vertices']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['unit_kind'] !== null ? autolinker.link(String(feature.properties['unit_kind']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -664,10 +271,10 @@
                         <td colspan="2">' + (feature.properties['m49_name_en'] !== null ? autolinker.link(String(feature.properties['m49_name_en']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['area_km2'] !== null ? autolinker.link(String(feature.properties['area_km2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['vertices'] !== null ? autolinker.link(String(feature.properties['vertices']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['path'] !== null ? autolinker.link(String(feature.properties['path']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -677,9 +284,71 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_HongKongCartographicbasemediumpolygons_8_0() {
+        function style_GBA_ocean_cover_finaldifference_2_0() {
             return {
-                pane: 'pane_HongKongCartographicbasemediumpolygons_8',
+                pane: 'pane_GBA_ocean_cover_finaldifference_2',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(158,202,225,0.4)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_GBA_ocean_cover_finaldifference_2');
+        map.getPane('pane_GBA_ocean_cover_finaldifference_2').style.zIndex = 402;
+        map.getPane('pane_GBA_ocean_cover_finaldifference_2').style['mix-blend-mode'] = 'normal';
+        var layer_GBA_ocean_cover_finaldifference_2 = new L.geoJson(json_GBA_ocean_cover_finaldifference_2, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_GBA_ocean_cover_finaldifference_2',
+            layerName: 'layer_GBA_ocean_cover_finaldifference_2',
+            pane: 'pane_GBA_ocean_cover_finaldifference_2',
+            onEachFeature: pop_GBA_ocean_cover_finaldifference_2,
+            style: style_GBA_ocean_cover_finaldifference_2_0,
+        });
+        bounds_group.addLayer(layer_GBA_ocean_cover_finaldifference_2);
+        map.addLayer(layer_GBA_ocean_cover_finaldifference_2);
+        function pop_Provincial_MPAs_3(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MPA_ID'] !== null ? autolinker.link(String(feature.properties['MPA_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Name</th>\
+                        <td>' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Level</th>\
+                        <td class="visible-with-data" id="Level">' + (feature.properties['Level'] !== null ? autolinker.link(String(feature.properties['Level']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Area=Km2</th>\
+                        <td class="visible-with-data" id="Area=Km2">' + (feature.properties['Area=Km2'] !== null ? autolinker.link(String(feature.properties['Area=Km2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['path'] !== null ? autolinker.link(String(feature.properties['path']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Conservation objectives (aquatic only)</th>\
+                        <td class="visible-with-data" id="Conservation objectives (aquatic only)">' + (feature.properties['Conservation objectives (aquatic only)'] !== null ? autolinker.link(String(feature.properties['Conservation objectives (aquatic only)']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Provincial_MPAs_3_0() {
+            return {
+                pane: 'pane_Provincial_MPAs_3',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -688,33 +357,409 @@
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(224,247,207,1.0)',
+                fillColor: 'rgba(230,197,225,1.0)',
                 interactive: true,
             }
         }
-        map.createPane('pane_HongKongCartographicbasemediumpolygons_8');
-        map.getPane('pane_HongKongCartographicbasemediumpolygons_8').style.zIndex = 408;
-        map.getPane('pane_HongKongCartographicbasemediumpolygons_8').style['mix-blend-mode'] = 'normal';
-        var layer_HongKongCartographicbasemediumpolygons_8 = new L.geoJson(json_HongKongCartographicbasemediumpolygons_8, {
-            attribution: '<a href="">© OpenStreetMap contributors; Terrae</a>',
+        map.createPane('pane_Provincial_MPAs_3');
+        map.getPane('pane_Provincial_MPAs_3').style.zIndex = 403;
+        map.getPane('pane_Provincial_MPAs_3').style['mix-blend-mode'] = 'normal';
+        var layer_Provincial_MPAs_3 = new L.geoJson(json_Provincial_MPAs_3, {
+            attribution: '',
             interactive: true,
-            dataVar: 'json_HongKongCartographicbasemediumpolygons_8',
-            layerName: 'layer_HongKongCartographicbasemediumpolygons_8',
-            pane: 'pane_HongKongCartographicbasemediumpolygons_8',
-            onEachFeature: pop_HongKongCartographicbasemediumpolygons_8,
-            style: style_HongKongCartographicbasemediumpolygons_8_0,
+            dataVar: 'json_Provincial_MPAs_3',
+            layerName: 'layer_Provincial_MPAs_3',
+            pane: 'pane_Provincial_MPAs_3',
+            onEachFeature: pop_Provincial_MPAs_3,
+            style: style_Provincial_MPAs_3_0,
         });
-        bounds_group.addLayer(layer_HongKongCartographicbasemediumpolygons_8);
-        map.addLayer(layer_HongKongCartographicbasemediumpolygons_8);
+        bounds_group.addLayer(layer_Provincial_MPAs_3);
+        map.addLayer(layer_Provincial_MPAs_3);
+        function pop_National_MPAs_4(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MPA_ID'] !== null ? autolinker.link(String(feature.properties['MPA_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Name</th>\
+                        <td>' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Level</th>\
+                        <td class="visible-with-data" id="Level">' + (feature.properties['Level'] !== null ? autolinker.link(String(feature.properties['Level']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Area=Km2</th>\
+                        <td class="visible-with-data" id="Area=Km2">' + (feature.properties['Area=Km2'] !== null ? autolinker.link(String(feature.properties['Area=Km2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['path'] !== null ? autolinker.link(String(feature.properties['path']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Conservation objectives (aquatic only)</th>\
+                        <td class="visible-with-data" id="Conservation objectives (aquatic only)">' + (feature.properties['Conservation objectives (aquatic only)'] !== null ? autolinker.link(String(feature.properties['Conservation objectives (aquatic only)']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_National_MPAs_4_0() {
+            return {
+                pane: 'pane_National_MPAs_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(235,155,17,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_National_MPAs_4');
+        map.getPane('pane_National_MPAs_4').style.zIndex = 404;
+        map.getPane('pane_National_MPAs_4').style['mix-blend-mode'] = 'normal';
+        var layer_National_MPAs_4 = new L.geoJson(json_National_MPAs_4, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_National_MPAs_4',
+            layerName: 'layer_National_MPAs_4',
+            pane: 'pane_National_MPAs_4',
+            onEachFeature: pop_National_MPAs_4,
+            style: style_National_MPAs_4_0,
+        });
+        bounds_group.addLayer(layer_National_MPAs_4);
+        map.addLayer(layer_National_MPAs_4);
+        function pop_Municipal_MPAs_5(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MPA_ID'] !== null ? autolinker.link(String(feature.properties['MPA_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Name</th>\
+                        <td>' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Level</th>\
+                        <td>' + (feature.properties['Level'] !== null ? autolinker.link(String(feature.properties['Level']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Area=Km2</th>\
+                        <td class="visible-with-data" id="Area=Km2">' + (feature.properties['Area=Km2'] !== null ? autolinker.link(String(feature.properties['Area=Km2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['path'] !== null ? autolinker.link(String(feature.properties['path']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Conservation objectives (aquatic only)</th>\
+                        <td class="visible-with-data" id="Conservation objectives (aquatic only)">' + (feature.properties['Conservation objectives (aquatic only)'] !== null ? autolinker.link(String(feature.properties['Conservation objectives (aquatic only)']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Municipal_MPAs_5_0() {
+            return {
+                pane: 'pane_Municipal_MPAs_5',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(89,172,28,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Municipal_MPAs_5');
+        map.getPane('pane_Municipal_MPAs_5').style.zIndex = 405;
+        map.getPane('pane_Municipal_MPAs_5').style['mix-blend-mode'] = 'normal';
+        var layer_Municipal_MPAs_5 = new L.geoJson(json_Municipal_MPAs_5, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Municipal_MPAs_5',
+            layerName: 'layer_Municipal_MPAs_5',
+            pane: 'pane_Municipal_MPAs_5',
+            onEachFeature: pop_Municipal_MPAs_5,
+            style: style_Municipal_MPAs_5_0,
+        });
+        bounds_group.addLayer(layer_Municipal_MPAs_5);
+        map.addLayer(layer_Municipal_MPAs_5);
+        function pop_HK_MPAs_6(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MPA_ID'] !== null ? autolinker.link(String(feature.properties['MPA_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Name</th>\
+                        <td>' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Level</th>\
+                        <td class="visible-with-data" id="Level">' + (feature.properties['Level'] !== null ? autolinker.link(String(feature.properties['Level']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Area=Km2</th>\
+                        <td class="visible-with-data" id="Area=Km2">' + (feature.properties['Area=Km2'] !== null ? autolinker.link(String(feature.properties['Area=Km2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['path'] !== null ? autolinker.link(String(feature.properties['path']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Conservation objectives (aquatic only)</th>\
+                        <td class="visible-with-data" id="Conservation objectives (aquatic only)">' + (feature.properties['Conservation objectives (aquatic only)'] !== null ? autolinker.link(String(feature.properties['Conservation objectives (aquatic only)']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_HK_MPAs_6_0() {
+            return {
+                pane: 'pane_HK_MPAs_6',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(31,120,180,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_HK_MPAs_6');
+        map.getPane('pane_HK_MPAs_6').style.zIndex = 406;
+        map.getPane('pane_HK_MPAs_6').style['mix-blend-mode'] = 'normal';
+        var layer_HK_MPAs_6 = new L.geoJson(json_HK_MPAs_6, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_HK_MPAs_6',
+            layerName: 'layer_HK_MPAs_6',
+            pane: 'pane_HK_MPAs_6',
+            onEachFeature: pop_HK_MPAs_6,
+            style: style_HK_MPAs_6_0,
+        });
+        bounds_group.addLayer(layer_HK_MPAs_6);
+        map.addLayer(layer_HK_MPAs_6);
+        function pop_County_MPAs_7(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MPA_ID'] !== null ? autolinker.link(String(feature.properties['MPA_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Name</th>\
+                        <td>' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Level</th>\
+                        <td class="visible-with-data" id="Level">' + (feature.properties['Level'] !== null ? autolinker.link(String(feature.properties['Level']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Area=Km2</th>\
+                        <td class="visible-with-data" id="Area=Km2">' + (feature.properties['Area=Km2'] !== null ? autolinker.link(String(feature.properties['Area=Km2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['path'] !== null ? autolinker.link(String(feature.properties['path']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Conservation objectives (aquatic only)</th>\
+                        <td class="visible-with-data" id="Conservation objectives (aquatic only)">' + (feature.properties['Conservation objectives (aquatic only)'] !== null ? autolinker.link(String(feature.properties['Conservation objectives (aquatic only)']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_County_MPAs_7_0() {
+            return {
+                pane: 'pane_County_MPAs_7',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(215,25,28,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_County_MPAs_7');
+        map.getPane('pane_County_MPAs_7').style.zIndex = 407;
+        map.getPane('pane_County_MPAs_7').style['mix-blend-mode'] = 'normal';
+        var layer_County_MPAs_7 = new L.geoJson(json_County_MPAs_7, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_County_MPAs_7',
+            layerName: 'layer_County_MPAs_7',
+            pane: 'pane_County_MPAs_7',
+            onEachFeature: pop_County_MPAs_7,
+            style: style_County_MPAs_7_0,
+        });
+        bounds_group.addLayer(layer_County_MPAs_7);
+        map.addLayer(layer_County_MPAs_7);
+        function pop_HKMPAscate_8(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MPA_ID'] !== null ? autolinker.link(String(feature.properties['MPA_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Name" colspan="2"><strong>Name</strong><br />' + (feature.properties['Name'] !== null ? autolinker.link(String(feature.properties['Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Level" colspan="2"><strong>Level</strong><br />' + (feature.properties['Level'] !== null ? autolinker.link(String(feature.properties['Level']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Area=Km2'] !== null ? autolinker.link(String(feature.properties['Area=Km2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['path'] !== null ? autolinker.link(String(feature.properties['path']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_HKMPAscate_8_0(feature) {
+            switch(String(feature.properties['Level'])) {
+                case 'expecting':
+                    return {
+                pane: 'pane_HKMPAscate_8',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(215,25,28,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Marine park':
+                    return {
+                pane: 'pane_HKMPAscate_8',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(190,207,80,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Marine reserve':
+                    return {
+                pane: 'pane_HKMPAscate_8',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(141,90,153,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Nature reserve':
+                    return {
+                pane: 'pane_HKMPAscate_8',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(31,120,180,1.0)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_HKMPAscate_8');
+        map.getPane('pane_HKMPAscate_8').style.zIndex = 408;
+        map.getPane('pane_HKMPAscate_8').style['mix-blend-mode'] = 'normal';
+        var layer_HKMPAscate_8 = new L.geoJson(json_HKMPAscate_8, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_HKMPAscate_8',
+            layerName: 'layer_HKMPAscate_8',
+            pane: 'pane_HKMPAscate_8',
+            onEachFeature: pop_HKMPAscate_8,
+            style: style_HKMPAscate_8_0,
+        });
+        bounds_group.addLayer(layer_HKMPAscate_8);
+        map.addLayer(layer_HKMPAscate_8);
         var overlaysTree = [
-        {label: '<b>Terrae 2026.10 · Cartographic base</b>',  selectAllCheckbox: true, children: [
-            {label: '<img src="legend/HongKongCartographicbasemediumpolygons_8.png" /> Hong Kong — Cartographic base (medium, polygons)', layer: layer_HongKongCartographicbasemediumpolygons_8},]},
-            {label: 'HKMPAs cate<br /><table><tr><td style="text-align: center;"><img src="legend/HKMPAscate_7_expecting0.png" /></td><td>expecting</td></tr><tr><td style="text-align: center;"><img src="legend/HKMPAscate_7_Marinepark1.png" /></td><td>Marine park</td></tr><tr><td style="text-align: center;"><img src="legend/HKMPAscate_7_Marinereserve2.png" /></td><td>Marine reserve</td></tr><tr><td style="text-align: center;"><img src="legend/HKMPAscate_7_Naturereserve3.png" /></td><td>Nature reserve</td></tr></table>', layer: layer_HKMPAscate_7},
-            {label: '<img src="legend/County_MPAs_6.png" /> County_MPAs', layer: layer_County_MPAs_6},
-            {label: '<img src="legend/HK_MPAs_5.png" /> HK_MPAs', layer: layer_HK_MPAs_5},
-            {label: '<img src="legend/Municipal_MPAs_4.png" /> Municipal_MPAs', layer: layer_Municipal_MPAs_4},
-            {label: '<img src="legend/National_MPAs_3.png" /> National_MPAs', layer: layer_National_MPAs_3},
-            {label: '<img src="legend/Provincial_MPAs_2.png" /> Provincial_MPAs', layer: layer_Provincial_MPAs_2},
+            {label: 'HKMPAs cate<br /><table><tr><td style="text-align: center;"><img src="legend/HKMPAscate_8_expecting0.png" /></td><td>expecting</td></tr><tr><td style="text-align: center;"><img src="legend/HKMPAscate_8_Marinepark1.png" /></td><td>Marine park</td></tr><tr><td style="text-align: center;"><img src="legend/HKMPAscate_8_Marinereserve2.png" /></td><td>Marine reserve</td></tr><tr><td style="text-align: center;"><img src="legend/HKMPAscate_8_Naturereserve3.png" /></td><td>Nature reserve</td></tr></table>', layer: layer_HKMPAscate_8},
+            {label: '<img src="legend/County_MPAs_7.png" /> County_MPAs', layer: layer_County_MPAs_7},
+            {label: '<img src="legend/HK_MPAs_6.png" /> HK_MPAs', layer: layer_HK_MPAs_6},
+            {label: '<img src="legend/Municipal_MPAs_5.png" /> Municipal_MPAs', layer: layer_Municipal_MPAs_5},
+            {label: '<img src="legend/National_MPAs_4.png" /> National_MPAs', layer: layer_National_MPAs_4},
+            {label: '<img src="legend/Provincial_MPAs_3.png" /> Provincial_MPAs', layer: layer_Provincial_MPAs_3},
+            {label: '<img src="legend/GBA_ocean_cover_finaldifference_2.png" /> GBA_ocean_cover_final — difference', layer: layer_GBA_ocean_cover_finaldifference_2},
             {label: "Esri Light Gray Base", layer: layer_EsriLightGrayBase_1},
             {label: "RRZE OpenStreetMap Standard HD", layer: layer_RRZEOpenStreetMapStandardHD_0, radioGroup: 'bm' },]
         var lay = L.control.layers.tree(null, overlaysTree,{
